@@ -9,6 +9,8 @@
 ### LLM / Agent
 - [2026-10-26 Ollama tool call：并行调用与消息协议](llm/2026-10-26-并行tool-call与消息协议.md)
 - [2026-10-27 排查实录：环境变量、API 超时、依赖缺失](llm/2026-10-27-排查实录-环境变量与API超时.md)
+- [2026-10-28 Agent 防循环设计：MAX_ROUNDS 与两道闸](llm/2026-10-28-Agent防循环设计.md)
+- [2026-10-28 对话历史裁剪与消息配对](llm/2026-10-28-对话历史裁剪与消息配对.md)
 
 ### HarmonyOS Development
 
