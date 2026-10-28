@@ -6,7 +6,7 @@
     ollama pull qwen3:8b      # 工具调用 本地8b
     pip install ollama
 运行：
-    python agent_demo.py
+    python agent_v3_multidialog.py
 
 多轮对话：
     直接连续提问即可，模型记得之前说过什么（如"上海"）。

@@ -2,24 +2,24 @@
 """
 带 tool call 的单轮 Agent（v2 稳定版）
 =====================================
-相比 agent_demo.py 修了三个问题：
+相比 agent_v1.py 修了三个问题：
   1. 代理穿透：httpx 默认读 HTTP_PROXY，连 127.0.0.1:11434 也走代理转发，
      而非流式请求在生成期间不发任何字节，代理空闲约 30s 就掐断连接
      -> 用 trust_env=False + NO_PROXY 让 Ollama 走直连
   2. 长生成被中断：改用 stream=True，持续有字节流动，同时能看到逐字输出
   3. 偶发断连无兜底：加 2 次自动重试（仅对网络类异常，业务错误不重试）
+  4. 调用open-meteo api查询真实天气
 
 运行前提：
     ollama pull qwen2.5:7b
     pip install ollama
 运行：
-    python agent_demo_v2.py
+    python agent_v2_toolapi.py
 换模型：
     set AGENT_MODEL=qwen3:8b
 """
 import json
 import os
-import sys
 import time
 import urllib.parse
 import urllib.request
@@ -211,20 +211,15 @@ def agent(question):
 if __name__ == "__main__":
     proxy = os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
     if proxy:
-        print("[提示] 检测到系统代理 %s，Ollama 走直连（少一层转发）" % proxy)
+        print("[提示] 检测到系统代理 %s，Ollama 走直连（trust_env=False）" % proxy)
     print("[模型] %s @ %s" % (MODEL, OLLAMA_HOST))
 
-    question = "今天天气怎么样，12+92是多少"
-    if len(sys.argv) > 1:
-        question = " ".join(sys.argv[1:])
+    question = "今天上海天气怎么样，12+92是多少"
+    if len(os.sys.argv) > 1:
+        question = " ".join(os.sys.argv[1:])
 
     try:
         answer = agent(question)
-        print("\n[最终回答] " + answer)
-    except KeyboardInterrupt:
-        # Ctrl+C 时给个明确提示，而不是甩一坨 traceback
-        print("\n[已取消] 手动中断。CPU 推理本来就慢，看进度可以等流式输出，"
-              "或用 3B 模型：set AGENT_MODEL=qwen2.5:3b")
-        sys.exit(130)
     except Exception as e:
-        print("\n[出错] %s" % e)
+        answer = "出错了: %s" % e
+    print("\n[最终回答] " + answer)
