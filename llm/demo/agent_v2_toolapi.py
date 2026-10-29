@@ -137,9 +137,9 @@ def chat_stream(messages):
         "keep_alive": "30m",   # 30 分钟内不卸载模型，避免反复加载
     }
     if MODEL.startswith("qwen3"):
-        kwargs["think"] = False   # qwen3 关思考模式，CPU 上才不会先"自言自语"半分钟
+        kwargs["think"] = True   # qwen3 关思考模式，CPU 上才不会先"自言自语"半分钟
 
-    stream = client.chat(**kwargs)
+    stream = client.chat(**kwargs) #传递参数为字典
     content_parts = []
     tool_calls = []
     for chunk in stream:
@@ -147,7 +147,7 @@ def chat_stream(messages):
         piece = msg.get("content") or ""
         if piece:
             content_parts.append(piece)
-            print(piece, end="", flush=True)
+            print(piece, end="", flush=True)  # flush=True立即刷新输出
         for call in (msg.get("tool_calls") or []):
             if call not in tool_calls:   # 防止分片重复累加
                 tool_calls.append(call)
@@ -215,7 +215,7 @@ if __name__ == "__main__":
     print("[模型] %s @ %s" % (MODEL, OLLAMA_HOST))
 
     question = "今天上海天气怎么样，12+92是多少"
-    if len(os.sys.argv) > 1:
+    if len(os.sys.argv) > 1:   #命令行参数列表，argv[0]脚本路径  argv[1:]参数输入
         question = " ".join(os.sys.argv[1:])
 
     try:
