@@ -10,7 +10,7 @@ v6：多轮对话 Agent + 长期记忆（Chroma 向量库）
 运行前提：
     ollama pull qwen3:8b
     ollama pull nomic-embed-text      # 嵌入模型，不是聊天模型
-    pip install ollama chromadb
+    pip install ollama chromadb  # 依赖python3.12
 运行：
     python agent_v6_memory.py
 
@@ -28,6 +28,8 @@ v6：多轮对话 Agent + 长期记忆（Chroma 向量库）
     MEM_MAX_CHARS 单条记忆注入的最大字数，默认 140
     MEM_DISABLE   设为 1 则关闭记忆（纯多轮对话）
     MEMORY_DIR    向量库目录，默认 ./memory_db
+
+执行：D:\ai-agent\.venv312\Scripts\python.exe D:\ai-agent\agent_v6_memory.py
 """
 import json
 import os

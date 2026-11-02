@@ -118,7 +118,6 @@ TOOL_SPECS = [
     },
 ]
 
-
 # ---------- 第 3 步：单轮问答（在已有历史上继续，核心循环） ----------
 def chat_once(messages: list, question: str) -> str:
     """把用户问题追加到 messages，跑完工具循环，返回最终答案。
@@ -164,7 +163,6 @@ def trim_history(messages: list) -> list:
         if m.get("role") == "user":
             return [messages[0]] + rest[i:]
     return messages
-
 
 # ---------- 第 5 步：多轮对话入口 ----------
 def repl():
