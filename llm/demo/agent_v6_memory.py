@@ -168,7 +168,7 @@ def build_system_prompt(store, question: str) -> str:
         return SYSTEM_PROMPT
 
     lines = []
-    for i, h in enumerate(hits, 1):
+    for i, h in enumerate(hits, 1): # 从1开始索引
         text = h["text"].replace("\n", " ")
         if len(text) > MEM_MAX_CHARS:
             text = text[:MEM_MAX_CHARS] + "…"

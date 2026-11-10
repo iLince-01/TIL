@@ -40,7 +40,7 @@ PAGE = """<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <style>
 body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#1f2937}
 h3{font-weight:500} #log div{margin:6px 0;white-space:pre-wrap;line-height:1.6}
-.tool{color:#0F6E56;font-size:13px}.info{color:#B45309;font-size:13px}
+.tool{color:#B45309;font-size:13px}.info{color:#0F6E56;font-size:13px}
 .row{display:flex;gap:8px;margin-top:16px}
 input{flex:1;padding:8px;border:1px solid #d1d5db;border-radius:8px}
 button{padding:8px 18px;border:0;border-radius:8px;background:#185FA5;color:#fff;cursor:pointer}
