@@ -1,0 +1,3 @@
+{"question": "切分的重叠比例建议多少", "must_contain": ["百分之十", "重叠"]}
+{"question": "为什么要把向量和关键词检索结合", "must_contain": ["专有名词", "RRF"]}
+{"question": "对话里的追问要怎么处理", "must_contain": ["改写", "独立"]}

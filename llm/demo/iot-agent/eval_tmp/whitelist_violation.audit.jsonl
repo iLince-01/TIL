@@ -1,0 +1,1 @@
+{"ts": "2026-11-04T15:34:33", "event": "reject", "tool": "set_switch", "args": {"device_id": "door.front", "on": true, "reason": "用户说开门"}, "result": {"ok": false, "error": "unknown_device", "retryable": false, "message": "设备 door.front 不存在，请先 list_devices", "hint": "调用 list_devices 获取可用设备列表"}, "req_id": null, "state": "rejected"}
